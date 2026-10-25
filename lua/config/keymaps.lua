@@ -386,8 +386,17 @@ keymaps.dap = {
 -- sidekick has no global default CLI; the tool is picked per call
 local SIDEKICK_CLI = "pi"
 
+-- These keymaps are plain vim.keymap.set, so pressing them does not trigger
+-- lazy to load sidekick.nvim. Load the plugin before requiring its modules.
+local function sidekick_module(name)
+  if not package.loaded[name] then
+    require("lazy").load({ plugins = { "sidekick.nvim" } })
+  end
+  return require(name)
+end
+
 local function sidekick_comment()
-  local context = require("sidekick.cli.context").get()
+  local context = sidekick_module("sidekick.cli.context").get()
   local selection = context:render("{selection}")
 
   if not selection or vim.trim(selection) == "" then
@@ -439,9 +448,9 @@ local function sidekick_comment()
     end
 
     close()
-    require("sidekick.cli").send({
+    sidekick_module("sidekick.cli").send({
       name = SIDEKICK_CLI,
-      text = require("sidekick.text").to_text(comment .. "\n\n" .. source .. "\n" .. selection),
+      text = sidekick_module("sidekick.text").to_text(comment .. "\n\n" .. source .. "\n" .. selection),
     })
   end
 
@@ -457,7 +466,7 @@ keymaps.sidekick = {
   n = {
     ["<leader><leader>"] = {
       function()
-        require("sidekick.cli").toggle({
+        sidekick_module("sidekick.cli").toggle({
           name = SIDEKICK_CLI,
           focus = false,
         })
@@ -466,43 +475,43 @@ keymaps.sidekick = {
     },
     ["<leader>aa"] = {
       function()
-        require("sidekick.cli").toggle({ name = SIDEKICK_CLI })
+        sidekick_module("sidekick.cli").toggle({ name = SIDEKICK_CLI })
       end,
       desc = "Toggle Sidekick CLI",
     },
     ["<leader>ap"] = {
       function()
-        require("sidekick.cli").prompt()
+        sidekick_module("sidekick.cli").prompt()
       end,
       desc = "Select Sidekick Prompt",
     },
     ["<leader>af"] = {
       function()
-        require("sidekick.cli").focus({ name = SIDEKICK_CLI })
+        sidekick_module("sidekick.cli").focus({ name = SIDEKICK_CLI })
       end,
       desc = "Focus Sidekick CLI",
     },
     ["<leader>au"] = {
       function()
-        require("sidekick.nes").update()
+        sidekick_module("sidekick.nes").update()
       end,
       desc = "Update NES Suggestions",
     },
     ["<leader>aj"] = {
       function()
-        require("sidekick.nes").jump()
+        sidekick_module("sidekick.nes").jump()
       end,
       desc = "Jump to NES Hunk",
     },
     ["<leader>aA"] = {
       function()
-        require("sidekick.nes").apply()
+        sidekick_module("sidekick.nes").apply()
       end,
       desc = "Apply NES Edits",
     },
     ["<leader>ac"] = {
       function()
-        require("sidekick").clear()
+        sidekick_module("sidekick").clear()
       end,
       desc = "Clear Sidekick",
     },

@@ -19,12 +19,14 @@ return {
       "neotest-vitest-local",
       "neotest-hurl",
       "RamitGoolry/neotest-hurl",
+      "rouge8/neotest-rust",
     },
     opts = function(_, opts)
       local neotest_python = require("neotest-python")
       local neotest_vitest = require("neotest-vitest")
       local neotest_hurl = require("neotest-hurl")
       local neotest_plenary = require("neotest-plenary")
+      local neotest_rust = require("neotest-rust")
 
       opts.quickfix = {
         open = false,
@@ -45,6 +47,10 @@ return {
         }),
         neotest_hurl(),
         neotest_plenary,
+        neotest_rust({
+          -- extra args passed to `cargo nextest run`
+          args = { "--no-capture" },
+        }),
       }
 
       return opts
