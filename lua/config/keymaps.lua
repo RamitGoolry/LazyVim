@@ -448,8 +448,10 @@ local function sidekick_comment()
     end
 
     close()
+    -- Prefer an attached agent (e.g. one auto-attached in Rex) over starting SIDEKICK_CLI.
+    local attached = #sidekick_module("sidekick.cli.state").get({ attached = true }) > 0
     sidekick_module("sidekick.cli").send({
-      name = SIDEKICK_CLI,
+      name = not attached and SIDEKICK_CLI or nil,
       text = sidekick_module("sidekick.text").to_text(comment .. "\n\n" .. source .. "\n" .. selection),
     })
   end
