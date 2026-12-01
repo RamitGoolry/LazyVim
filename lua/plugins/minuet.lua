@@ -1,6 +1,6 @@
 return {
   "milanglacier/minuet-ai.nvim",
-  event = "InsertEnter",
+  lazy = false, -- must be loaded before FileType fires, or auto-trigger never turns on for the buffer
   opts = {
     provider = "openai_compatible",
     request_timeout = 2.5,
@@ -10,7 +10,7 @@ return {
       openai_compatible = {
         api_key = "OPENROUTER_API_KEY", -- name of the env var, not the key itself
         end_point = "https://openrouter.ai/api/v1/chat/completions",
-        model = "deepseek/deepseek-v4-flash",
+        model = "deepseek/deepseek-v4.1-flash-1017",
         name = "Openrouter",
         optional = {
           max_tokens = 56,
@@ -26,6 +26,7 @@ return {
         accept = "<S-Tab>",
         accept_word = "<C-j>",
         dismiss = "<C-]>",
+        next = "<C-l>", -- also triggers a completion manually
       },
     },
   },
