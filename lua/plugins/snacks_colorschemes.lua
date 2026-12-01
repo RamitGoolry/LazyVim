@@ -72,6 +72,7 @@ return {
   },
   {
     "nyoom-engineering/oxocarbon.nvim",
+    enabled = false, -- its rockspec makes lazy.nvim build luarocks, which fails on the cluster login node
     lazy = true,
   },
   {
